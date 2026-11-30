@@ -95,6 +95,59 @@ body.letter-locked{overflow:hidden}
 .fall-sticker{pointer-events:none}
 @media(max-width:600px){.chiikawa-gallery{gap:5px}.chiikawa-gallery img{width:clamp(66px,22vw,96px);height:clamp(66px,22vw,96px)}}
 
+
+/* Responsive layout: safe areas + dynamic viewport for iOS and Android */
+html{min-height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:0;width:100%;overflow-x:clip}
+.wrap{width:min(100%,850px);min-width:0}
+.welcome-screen{
+  box-sizing:border-box;
+  min-height:100vh;
+  min-height:100svh;
+  min-height:100dvh;
+  padding: max(16px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+           max(16px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+.welcome-card{
+  box-sizing:border-box;
+  width:min(100%,560px);
+  max-width:100%;
+  min-width:0;
+  margin:auto;
+  flex:0 0 auto;
+  overflow-wrap:anywhere;
+}
+.welcome-title,.welcome-message,.welcome-footnote{max-width:100%;overflow-wrap:anywhere}
+.welcome-stickers{flex-wrap:wrap;max-width:100%}
+.welcome-stickers img{max-width:42vw}
+#letterContent{width:min(100%,850px);margin-left:auto;margin-right:auto}
+img,video,iframe{max-width:100%}
+@media(max-width:600px){
+  .welcome-screen{align-items:flex-start;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom))}
+  .welcome-card{border-radius:24px;padding:clamp(18px,5vw,28px) clamp(15px,4.5vw,22px)}
+  .welcome-title{font-size:clamp(30px,8vw,40px);line-height:1.2}
+  .welcome-message{font-size:clamp(16px,4.3vw,19px);line-height:1.65}
+  .welcome-stickers{gap:4px;margin:14px 0 8px}
+  .welcome-stickers img{width:clamp(76px,25vw,112px);height:clamp(76px,25vw,112px)}
+  .open-letter-button{max-width:100%;padding:14px 18px;font-size:14px;white-space:normal}
+  .welcome-footnote{font-size:11px}
+  .wrap{margin:8px auto;padding:10px}
+  .card{padding:22px 17px;border-radius:22px}
+  p{overflow-wrap:anywhere}
+}
+@media(max-height:700px){
+  .welcome-screen{align-items:flex-start}
+  .welcome-card{margin-top:8px;margin-bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .welcome-card,.welcome-stickers img,.float,.fall-item,.fall-sticker{animation:none!important}
+  *{scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body class="letter-locked">
@@ -196,7 +249,7 @@ body.letter-locked{overflow:hidden}
   <div class="audio-status" id="audioStatus">🎼 Beautiful in White x Canon in D – Piano Cover</div>
   <button type="button" id="musicToggle" class="music-toggle" aria-label="Tạm dừng hoặc phát nhạc">▶　Phát nhạc</button>
 </div>
-<p class="music-note">Cứ để giai điệu này ở bên em, rồi đọc từng lời anh viết nhé. ♡</p>Cứ để giai điệu này ở bên em, rồi đọc từng lời anh viết nhé. ♡</p>
+<p class="music-note">Cứ để giai điệu này ở bên em, rồi đọc từng lời anh viết nhé. ♡</p>
 </section>
 <footer>Được viết bằng tất cả sự chân thành ♡<br/>🌸 🎀 🧸 💗 🌷</footer>
 </main>
