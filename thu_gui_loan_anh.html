@@ -200,8 +200,6 @@ body.letter-locked{overflow:hidden}
   <div class="audio-status" id="audioStatus">🎼 Nhạc piano dành riêng cho em</div>
   <button type="button" id="musicToggle" class="music-toggle" aria-label="Tạm dừng hoặc phát nhạc">▶　Phát nhạc</button>
 </div>
-  <button type="button" id="musicToggle" class="music-toggle" aria-label="Tạm dừng hoặc phát nhạc">Ⅱ　Tạm dừng nhạc</button>
-</div>
 <p class="music-note">Cứ để giai điệu này ở bên em, rồi đọc từng lời anh viết nhé. ♡</p>
 </section>
 <footer>Được viết bằng tất cả sự chân thành ♡<br/>🌸 🎀 🧸 💗 🌷</footer>
@@ -249,6 +247,9 @@ body.letter-locked{overflow:hidden}
         welcome.style.transform = 'scale(1.03)';
       }
       if (letter) letter.classList.add('letter-visible');
+      document.body.classList.remove('letter-locked');
+      document.documentElement.style.overflowY = 'auto';
+      document.body.style.overflowY = 'auto';
       window.setTimeout(function(){
         if (welcome) welcome.style.display = 'none';
         if (letter) letter.scrollIntoView({behavior:'smooth', block:'start'});
