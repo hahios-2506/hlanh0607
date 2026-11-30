@@ -190,17 +190,13 @@ body.letter-locked{overflow:hidden}
 <div style="font-size:25px">🎹 ♡ Nhạc dành riêng cho em ♡ 🎹</div>
 <div style="margin:8px 0 14px;font-style:italic">Bài nhạc của anh gửi Loan Anh…</div>
 <div class="audio-player">
-  <iframe id="loveYouTube"
-    src="https://www.youtube.com/embed/tX73H2FRcK8?enablejsapi=1&autoplay=0&controls=0&playsinline=1&rel=0"
-    title="Nhạc dành riêng cho em"
-    allow="autoplay; encrypted-media; picture-in-picture"
-    referrerpolicy="strict-origin-when-cross-origin"
-    style="position:absolute;width:1px;height:1px;opacity:0.01;pointer-events:none;border:0"
-    tabindex="-1"></iframe>
-  <div class="audio-status" id="audioStatus">🎼 Nhạc piano dành riêng cho em</div>
+  <audio id="loveAudio" preload="metadata" loop>
+    <source src="nhac-piano-loan-anh.mp3" type="audio/mpeg">
+  </audio>
+  <div class="audio-status" id="audioStatus">🎼 Beautiful in White x Canon in D – Piano Cover</div>
   <button type="button" id="musicToggle" class="music-toggle" aria-label="Tạm dừng hoặc phát nhạc">▶　Phát nhạc</button>
 </div>
-<p class="music-note">Cứ để giai điệu này ở bên em, rồi đọc từng lời anh viết nhé. ♡</p>
+<p class="music-note">Cứ để giai điệu này ở bên em, rồi đọc từng lời anh viết nhé. ♡</p>Cứ để giai điệu này ở bên em, rồi đọc từng lời anh viết nhé. ♡</p>
 </section>
 <footer>Được viết bằng tất cả sự chân thành ♡<br/>🌸 🎀 🧸 💗 🌷</footer>
 </main>
@@ -210,32 +206,40 @@ body.letter-locked{overflow:hidden}
   const button = document.getElementById('openLetterButton');
   const welcome = document.getElementById('welcomeScreen');
   const letter = document.getElementById('letterContent');
-  const frame = document.getElementById('loveYouTube');
+  const audio = document.getElementById('loveAudio');
   const toggle = document.getElementById('musicToggle');
   const status = document.getElementById('audioStatus');
   let playing = false;
 
-  function sendYouTubeCommand(func){
-    if (!frame || !frame.contentWindow) return;
-    frame.contentWindow.postMessage(JSON.stringify({
-      event: 'command',
-      func: func,
-      args: []
-    }), 'https://www.youtube.com');
-  }
-
   function updateMusicUI(){
     if (toggle) toggle.textContent = playing ? 'Ⅱ　Tạm dừng nhạc' : '▶　Phát nhạc';
     if (status) status.textContent = playing
-      ? '🎼 Đang phát nhạc dành riêng cho em'
+      ? '🎼 Đang phát Beautiful in White x Canon in D'
       : '🎼 Chạm phát để nghe tiếp nhé';
   }
 
   function playMusic(){
-    // Called directly from a user tap; YouTube may still apply its own playback restrictions.
-    sendYouTubeCommand('playVideo');
-    playing = true;
-    updateMusicUI();
+    if (!audio) return;
+    const result = audio.play();
+    if (result && typeof result.then === 'function') {
+      result.then(function(){
+        playing = true;
+        updateMusicUI();
+      }).catch(function(){
+        playing = false;
+        updateMusicUI();
+        if (status) status.textContent = '🎼 Chạm nút Phát nhạc để nghe nhé';
+      });
+    } else {
+      playing = true;
+      updateMusicUI();
+    }
+  }
+
+  if (audio) {
+    audio.addEventListener('play', function(){ playing = true; updateMusicUI(); });
+    audio.addEventListener('pause', function(){ playing = false; updateMusicUI(); });
+    audio.addEventListener('ended', function(){ playing = false; updateMusicUI(); });
   }
 
   if (button) {
@@ -259,26 +263,11 @@ body.letter-locked{overflow:hidden}
 
   if (toggle) {
     toggle.addEventListener('click', function(){
-      if (playing) {
-        sendYouTubeCommand('pauseVideo');
-        playing = false;
-      } else {
-        playMusic();
-      }
-      updateMusicUI();
+      if (!audio) return;
+      if (playing) audio.pause();
+      else playMusic();
     });
   }
-
-  window.addEventListener('message', function(event){
-    if (event.origin !== 'https://www.youtube.com') return;
-    try {
-      const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
-      if (data && data.info && typeof data.info.playerState === 'number') {
-        playing = data.info.playerState === 1;
-        updateMusicUI();
-      }
-    } catch(e) {}
-  });
 })();
 </script>
 
